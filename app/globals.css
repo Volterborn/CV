@@ -1,0 +1,375 @@
+:root {
+  --fond: #edf1f5;
+  --feuille: #ffffff;
+  --teinte: #f5f8fb;
+  --texte: #1f2428;
+  --discret: #586069;
+  --accent: #0b2a42;
+  --repere: #3d7ab0;
+  --bandeau: #0b2a42;
+  --filet: #dbe3ea;
+  --etiquette: #e6eef5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0d0f11;
+    --feuille: #16191d;
+    --teinte: #1b1f24;
+    --texte: #e3e6e8;
+    --discret: #9aa4ad;
+    --accent: #a9cbe6;
+    --repere: #6aa3d4;
+    --bandeau: #12334f;
+    --filet: #2c333a;
+    --etiquette: #243240;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  /* Polices du système : aucun fichier à télécharger */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  padding: 2rem 1rem;
+}
+
+/* La feuille du CV */
+.page {
+  max-width: 62rem;
+  margin: 0 auto;
+  background: var(--feuille);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 0.5rem 2rem rgb(11 42 66 / 0.1);
+}
+
+header {
+  background: var(--bandeau);
+  color: #ffffff;
+  padding: 2.5rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+header p {
+  color: #c5d9ea;
+  font-size: 1.125rem;
+  margin-top: 0.4rem;
+}
+
+.contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: 0.95rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+header a {
+  color: #ffffff;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+}
+
+header a:hover {
+  text-decoration-color: #ffffff;
+}
+
+.a-completer {
+  border: 1px dashed currentColor;
+  padding: 0 0.4rem;
+}
+
+.corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+}
+
+main {
+  padding: 2.25rem 2.5rem;
+}
+
+aside {
+  background: var(--teinte);
+  border-left: 1px solid var(--filet);
+  padding: 2.25rem 1.75rem;
+}
+
+section + section {
+  margin-top: 2.25rem;
+}
+
+h2 {
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  margin-bottom: 1.1rem;
+}
+
+/* Petit trait sous chaque titre de rubrique */
+h2::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  border-bottom: 3px solid var(--repere);
+  margin-top: 0.35rem;
+}
+
+h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.meta {
+  color: var(--discret);
+  font-size: 0.875rem;
+}
+
+/* Frise chronologique : un trait vertical et un point par étape */
+.frise article {
+  position: relative;
+  padding: 0 0 1.35rem 1.5rem;
+  border-left: 2px solid var(--filet);
+  margin-left: 0.35rem;
+}
+
+.frise article:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.frise article::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 0.3rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--feuille);
+  border: 2px solid var(--repere);
+}
+
+.frise ul {
+  padding-left: 1.1rem;
+  margin-top: 0.4rem;
+}
+
+li::marker {
+  color: var(--repere);
+}
+
+.projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.projets article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--filet);
+  border-radius: 0.5rem;
+  padding: 1rem 1.1rem;
+  font-size: 0.925rem;
+}
+
+.projets h3 + .meta {
+  margin-top: -0.5rem;
+}
+
+.etiquettes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.etiquettes li {
+  background: var(--etiquette);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.85rem;
+}
+
+/* Les étiquettes restent alignées en bas des cartes */
+.projets .etiquettes {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.liste {
+  list-style: none;
+}
+
+.liste li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.liste li + li {
+  margin-top: 0.4rem;
+}
+
+@media screen and (max-width: 48rem) {
+  body {
+    padding: 0;
+  }
+
+  .page {
+    border-radius: 0;
+  }
+
+  header {
+    padding: 2rem 1.25rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .contact {
+    flex-direction: column;
+  }
+
+  .corps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main,
+  aside {
+    padding: 2rem 1.25rem;
+  }
+
+  aside {
+    border-left: 0;
+    border-top: 1px solid var(--filet);
+  }
+
+  .projets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Impression et export PDF : une page A4, sans aplat de couleur (moins d'encre) */
+@page {
+  size: A4;
+  margin: 11mm;
+}
+
+@media print {
+  :root {
+    --fond: #ffffff;
+    --feuille: #ffffff;
+    --teinte: #ffffff;
+    --texte: #000000;
+    --discret: #444444;
+    --accent: #0b2a42;
+    --repere: #3d7ab0;
+    --filet: #cfd6dd;
+    --etiquette: #ffffff;
+  }
+
+  html {
+    font-size: 11px;
+  }
+
+  body {
+    padding: 0;
+    line-height: 1.4;
+  }
+
+  .page {
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  header {
+    background: none;
+    color: var(--accent);
+    padding: 0 0 0.75rem;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  header p {
+    color: var(--discret);
+  }
+
+  .contact {
+    margin-top: 0.5rem;
+    padding-top: 0;
+    border-top: 0;
+    color: var(--texte);
+  }
+
+  header a,
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .corps {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+  }
+
+  main {
+    padding: 1.1rem 1.5rem 0 0;
+  }
+
+  aside {
+    padding: 1.1rem 0 0 1.25rem;
+  }
+
+  section + section {
+    margin-top: 1.1rem;
+  }
+
+  h2 {
+    margin-bottom: 0.6rem;
+  }
+
+  .frise article {
+    padding-bottom: 0.7rem;
+  }
+
+  .projets {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .projets article {
+    padding: 0.6rem 0.7rem;
+    gap: 0.35rem;
+  }
+
+  .etiquettes li {
+    border: 1px solid var(--filet);
+  }
+
+  article {
+    break-inside: avoid;
+  }
+}

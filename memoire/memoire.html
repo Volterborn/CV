@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Mémoire : CV en ligne avec Next.js</title>
+  <style>
+    @page { size: A4; margin: 16mm 18mm; }
+    body { max-width: 174mm; margin: 0 auto; font: 10.5pt/1.4 "Segoe UI", system-ui, sans-serif; color: #1f2428; }
+    h1 { font-size: 16pt; color: #0b2a42; margin: 0; }
+    .auteur { margin: 2px 0 14px; color: #586069; }
+    h2 { font-size: 12pt; color: #0b2a42; border-bottom: 1px solid #d8dde2; margin: 14px 0 6px; }
+    p { margin: 6px 0; }
+    ol { margin: 6px 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Un CV en ligne éco-responsable avec Next.js</h1>
+  <p class="auteur">Alexy Ringard, BUT Informatique 3ème année</p>
+
+  <h2>1. Intérêt de Next.js pour un site éco-responsable</h2>
+  <ol>
+    <li>La génération statique produit le HTML une seule fois, au build. Un visiteur reçoit un fichier déjà prêt, sans calcul côté serveur ni base de données, et le site peut être placé sur un hébergement mutualisé.</li>
+    <li>Les composants sont par défaut des composants serveur. Leur code s'exécute au build ou sur le serveur, et seuls les composants interactifs ont besoin d'envoyer le leur au navigateur.</li>
+    <li>Le code JavaScript est découpé automatiquement par page : le visiteur ne télécharge pas celui des pages qu'il n'ouvre pas.</li>
+    <li>Le build minifie le code et nomme les fichiers d'après leur contenu. Le navigateur peut les garder en cache et ne retélécharge que ce qui a changé.</li>
+    <li>Le composant <code>next/image</code> redimensionne les images, sert des formats plus légers et ne charge celles hors écran qu'au moment utile. Avec un export statique, il faut lui fournir un service d'images externe.</li>
+    <li>Le module <code>next/font</code> héberge les polices avec le site, ce qui évite des requêtes vers un service tiers.</li>
+    <li>Le mode de rendu se choisit page par page (statique, régénéré périodiquement ou à la demande), ce qui permet de réserver le calcul serveur aux pages qui en ont besoin.</li>
+  </ol>
+  <p>Limite observée : même sans aucune interaction, Next.js envoie le moteur de React au navigateur. Pour une page aussi simple qu'un CV, ce réglage par défaut est surdimensionné et doit être corrigé.</p>
+
+  <h2>2. Bonnes pratiques mises en œuvre sur ce site</h2>
+  <ol>
+    <li>Export statique (<code>output: "export"</code>) publié sur GitHub Pages : aucun serveur applicatif à faire tourner.</li>
+    <li>Suppression du JavaScript après le build, par un court script, puisque la page n'a rien d'interactif.</li>
+    <li>Polices du système : aucun fichier de police à télécharger.</li>
+    <li>Aucune photo ni illustration. La seule image est l'icône d'onglet, un fichier SVG de moins de 300 octets.</li>
+    <li>Aucun service tiers : pas de mesure d'audience, de cookies, de bibliothèque d'icônes ni de CDN externe.</li>
+    <li>CSS écrit à la main (environ 4 ko), sans framework, et trois dépendances d'exécution : Next.js, React et React DOM.</li>
+    <li>Une seule version adaptée au mobile et à l'ordinateur, avec un thème sombre qui suit le réglage de l'appareil (il économise de l'énergie sur les écrans OLED).</li>
+    <li>Une mise en page d'impression qui fait tenir le CV sur une feuille A4.</li>
+    <li>Mesure avant et après optimisation, dans l'esprit de la démarche scientifique vue en cours.</li>
+  </ol>
+  <p>Mesure de la page d'accueil sur un navigateur récent (fichiers du build, compression gzip calculée en local) : avec le build Next.js par défaut, 8 fichiers pesant 480 ko, soit 141 ko compressés. Après optimisation, 3 fichiers pesant 9 ko, soit 3 ko compressés, environ 98 % de moins.</p>
+</body>
+</html>
