@@ -52,7 +52,6 @@ function Contact() {
     { libelle: "Permis", valeur: coordonnees.permis, lien: null },
   ];
 
-  // En développement, les champs vides restent visibles pour savoir quoi remplir.
   const enDev = process.env.NODE_ENV === "development";
   const visibles = lignes.filter((ligne) => ligne.valeur || enDev);
 
